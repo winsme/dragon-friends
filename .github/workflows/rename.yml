@@ -1,0 +1,17 @@
+name: Rename game file
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git mv deuraegon-peurenjeu.html index.html
+          git config user.name "winsme"
+          git config user.email "winsme@users.noreply.github.com"
+          git commit -m "Rename deuraegon-peurenjeu.html to index.html"
+          git push
