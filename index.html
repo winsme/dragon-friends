@@ -16,29 +16,37 @@
  --violet:#6d4fc2;--violet2:#4a3486;--pink:#ff8fb3;--mint:#5fd4b5;--sky:#57b8e8;
  --red:#ff6b5e;--shadow:0 10px 30px rgba(20,10,50,.35);
 }
-html,body{margin:0;padding:0;background:#191233;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif}
-body{background:radial-gradient(1200px 700px at 50% -10%,#4a3486 0%,#241a4d 45%,#140e2e 100%);min-height:100dvh}
+html{height:100%;overflow:hidden}
+body{margin:0;padding:0;background:#191233;color:var(--ink);font-family:"Noto Sans KR",Pretendard,system-ui,sans-serif;height:100%;overflow:hidden;overscroll-behavior:none;
+ background:radial-gradient(1200px 700px at 50% -10%,#4a3486 0%,#241a4d 45%,#140e2e 100%)}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 button:active{transform:scale(.96)}
 img{user-select:none;-webkit-user-drag:none}
-#app{max-width:600px;margin:0 auto;min-height:100dvh;position:relative;background:#241a4d;box-shadow:0 0 60px rgba(0,0,0,.55);overflow:hidden;display:flex;flex-direction:column}
+#app{max-width:600px;margin:0 auto;height:100dvh;position:relative;background:#241a4d;box-shadow:0 0 60px rgba(0,0,0,.55);overflow:hidden;display:flex;flex-direction:column}
 @media(min-width:900px){#app{max-width:640px;border-left:3px solid rgba(232,179,75,.35);border-right:3px solid rgba(232,179,75,.35)}}
 .screen{display:none;flex:1;flex-direction:column;min-height:0}
 .screen.on{display:flex}
 /* ---------- title ---------- */
 #scr-title{position:relative;background:var(--img-home-bg) center/cover}
 #scr-title::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,16,60,.25),rgba(25,16,60,0) 35%,rgba(25,16,60,.55) 78%,rgba(20,12,48,.92))}
-.title-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;padding:26px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.title-inner{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;padding:26px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .title-badge{background:rgba(43,33,64,.72);color:#ffe9b8;border:1.5px solid var(--gold);border-radius:999px;padding:5px 16px;font-size:13px;font-weight:700;letter-spacing:.14em}
 h1.logo{font-family:Jua,sans-serif;font-size:clamp(52px,14vw,78px);margin:10px 0 0;line-height:1.05;text-align:center;color:#fff;
  text-shadow:0 3px 0 #6d4fc2,0 6px 0 rgba(74,52,134,.85),0 12px 28px rgba(0,0,0,.55)}
 h1.logo .accent{color:#ffd76e}
-.title-sub{color:#fff;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.7);margin:6px 0 0;font-size:15px;text-align:center}
-.title-dragons{position:relative;flex:1;width:100%;min-height:210px}
-.title-dragons img{position:absolute;filter:drop-shadow(0 14px 18px rgba(20,10,50,.45));animation:titleFloat 7s ease-in-out infinite;transform-origin:50% 90%}
+.title-sub{color:#fff;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.7);margin:6px 0 0;font-size:15px;text-align:center;word-break:keep-all;text-wrap:balance}
+.title-dragons{position:relative;flex:1 1 auto;width:100%;min-height:170px;margin-top:4px}
+/* 용 그림은 폭 기준으로만 커지면 짧은 화면에서 위로 솟아 설명 문구를 가린다.
+   그래서 높이 상한(max-height)을 두어 영역을 넘지 않게 하고(object-fit으로 비율 유지),
+   transform 애니메이션은 자체 레이어에서 돌려 필터가 매 프레임 다시 그려지는 지터를 막는다. */
+.title-dragons img{position:absolute;max-height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 14px 18px rgba(20,10,50,.45));animation:titleFloat 7s ease-in-out infinite;transform-origin:50% 90%;will-change:transform;backface-visibility:hidden}
 .td-baby{width:43%;left:28.5%;bottom:1%;z-index:3;filter:drop-shadow(0 0 3px rgba(38,26,84,.7)) drop-shadow(0 14px 18px rgba(20,10,50,.5))!important}
 .td-fire{width:40%;left:-2%;bottom:8%;animation-delay:-2.3s}
 .td-aurora{width:42%;right:-2%;bottom:10%;animation-delay:-4.6s}
+/* 높이 상한은 각자의 bottom 값만큼 빼서 영역 위로 솟지 않게 한다 */
+.title-dragons .td-baby{max-height:97%}
+.title-dragons .td-fire{max-height:90%}
+.title-dragons .td-aurora{max-height:88%}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .title-btns{width:100%;display:flex;flex-direction:column;gap:10px}
 .big-btn{font-family:Jua,sans-serif;font-size:22px;padding:15px;border-radius:18px;color:#fff;background:linear-gradient(180deg,#ff9ec4,#f06292);border-bottom:5px solid #c94f7c;box-shadow:var(--shadow);min-height:58px}
@@ -49,7 +57,7 @@ h1.logo .accent{color:#ffd76e}
 /* ---------- hatch ---------- */
 #scr-hatch{background:var(--img-home-bg) center/cover;position:relative}
 #scr-hatch::after{content:"";position:absolute;inset:0;background:rgba(28,18,64,.45)}
-.hatch-inner{position:relative;z-index:2;flex:1;overflow-y:auto;padding:22px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;align-items:center}
+.hatch-inner{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;align-items:center}
 .card{background:linear-gradient(180deg,var(--paper),var(--paper2));border:2.5px solid var(--gold);border-radius:22px;box-shadow:var(--shadow);padding:18px;width:100%}
 .card h2{font-family:Jua,sans-serif;margin:0 0 6px;font-size:26px;color:var(--violet2);text-align:center}
 .card p{margin:0;text-align:center;line-height:1.55;font-size:14.5px}
@@ -64,7 +72,7 @@ h1.logo .accent{color:#ffd76e}
  box-shadow:inset -16px -20px 34px rgba(90,120,200,.35),0 22px 34px rgba(20,10,50,.45);transition:transform .12s}
 .egg::before{content:"☁";position:absolute;inset:0;display:grid;place-items:center;font-size:64px;color:rgba(255,255,255,.95);text-shadow:0 4px 14px rgba(120,160,230,.8)}
 .egg.shake{animation:shake .45s}
-@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}70%{transform:rotate(-4deg)}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}45%{transform:rotate(3.4deg)}70%{transform:rotate(-2.2deg)}}
 .egg .crack{position:absolute;left:50%;top:16%;transform:translateX(-50%);font-size:30px;color:#5b7fc0;opacity:0;font-weight:900}
 .hatch-meter{width:220px;height:14px;background:rgba(43,33,64,.55);border-radius:99px;overflow:hidden;border:1.5px solid rgba(255,255,255,.7)}
 .hatch-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .25s}
@@ -79,13 +87,13 @@ h1.logo .accent{color:#ffd76e}
 .pick.sel{border-color:var(--violet);background:#f0eaff;box-shadow:0 0 0 3px rgba(109,79,194,.25)}
 .sec-label{font-family:Jua,sans-serif;font-size:17px;color:var(--violet2);margin:16px 0 2px;text-align:center}
 /* ---------- game layout ---------- */
-#scr-game{background:#241a4d}
-.topbar{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;padding:8px 8px;background:linear-gradient(180deg,#37256b,#2a1c56);color:#fff;z-index:5;overflow:hidden}
+#scr-game{background:#241a4d;overflow-y:auto}
+.topbar{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;flex-shrink:0;padding:8px 8px;background:linear-gradient(180deg,#37256b,#2a1c56);color:#fff;z-index:5;overflow:hidden}
 .tb-pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 6px;font-size:11px;font-weight:800;white-space:nowrap}
 .tb-pill.gold-p{color:#ffd76e}.tb-pill.gem-p{color:#9be7ff}
 .tb-spacer{flex:1}
 .icon-btn{width:34px;height:34px;flex-shrink:0;border-radius:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:18px;display:grid;place-items:center}
-.stage{position:relative;height:min(46dvh,430px);min-height:300px;background:var(--img-home-bg) center 62%/cover;overflow:hidden;flex-shrink:0}
+.stage{position:relative;flex:1 1 auto;height:auto;min-height:220px;background:var(--img-home-bg) center 62%/cover;overflow:hidden}
 .stage.night::before{content:"";position:absolute;inset:0;background:rgba(16,12,54,.42);z-index:1}
 .stage.evening::before{content:"";position:absolute;inset:0;background:rgba(255,120,60,.16);z-index:1}
 #season-canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -105,7 +113,7 @@ h1.logo .accent{color:#ffd76e}
 .dragon-wrap.sleeping img.main{animation:sleepbob 4.6s ease-in-out infinite}
 @keyframes sleepbob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-2px) rotate(.5deg)}}
 .dragon-wrap.hop img.main{animation:hop .55s ease}
-@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-34px) scale(1.04)}100%{transform:translateY(0)}}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-8px) scale(1.02)}100%{transform:translateY(0)}}
 .dragon-wrap .aura{position:absolute;inset:-14% -10%;border-radius:50%;z-index:-1;opacity:.85;pointer-events:none;
  background:radial-gradient(circle,rgba(255,215,110,.5),rgba(255,143,179,.22) 55%,transparent 72%);animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(.94);opacity:.6}50%{transform:scale(1.06);opacity:.95}}
@@ -141,7 +149,7 @@ h1.logo .accent{color:#ffd76e}
 .xpbar{width:74px;height:7px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:3px}
 .xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd76e,#ff9ec4)}
 /* status */
-.status-panel{background:linear-gradient(180deg,#fff8ec,#fdf1dc);border-top:3px solid var(--gold);padding:9px 12px 7px;z-index:5}
+.status-panel{background:linear-gradient(180deg,#fff8ec,#fdf1dc);border-top:3px solid var(--gold);padding:9px 12px 7px;z-index:5;flex-shrink:0}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px}
 .stat{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800}
 .stat .si{font-size:15px}
@@ -155,12 +163,12 @@ h1.logo .accent{color:#ffd76e}
 .aff .bar i{display:block;height:100%;transition:width .5s}
 .aff-note{font-size:11px;color:#8a744a;font-weight:700;white-space:nowrap}
 /* dock + nav */
-.dock{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:9px 10px 4px;background:#fdf1dc}
+.dock{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:9px 10px 4px;background:#fdf1dc;flex-shrink:0}
 .dock button{background:#fff;border:2px solid #e8d5a8;border-bottom:4px solid #d9c49a;border-radius:16px;padding:7px 1px 6px;font-weight:900;font-size:11.5px;white-space:nowrap;min-height:58px;color:var(--ink)}
 .dock button .di{font-size:23px;display:block;line-height:1.15}
 .dock button:active{border-bottom-width:2px}
 .dock button.alert{border-color:var(--red);animation:pulse 1.2s infinite}
-.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,#37256b,#241647)}
+.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,#37256b,#241647);flex-shrink:0}
 .bottomnav button{color:#cfc2f2;font-weight:900;font-size:12.5px;border-radius:14px;padding:6px 2px;min-height:52px;position:relative}
 .bottomnav button .ni{font-size:22px;display:block;line-height:1.15}
 .bottomnav button.on{background:rgba(255,215,110,.18);color:#ffd76e}
@@ -227,8 +235,10 @@ h1.logo .accent{color:#ffd76e}
 .arena img.fighter{position:absolute;bottom:8%;width:42%;filter:drop-shadow(0 12px 12px rgba(0,0,0,.45))}
 .arena img.me{left:3%}
 .arena img.foe{right:3%;transform:scaleX(-1)}
-.arena img.fighter.hit{animation:hitshake .45s}
-@keyframes hitshake{0%,100%{margin-bottom:0}25%{margin-bottom:14px;filter:brightness(2) drop-shadow(0 12px 12px rgba(0,0,0,.45))}55%{margin-bottom:-4px}}
+.arena img.fighter.hit{animation:hitshake .42s}
+.arena img.fighter.foe.hit{animation:hitshakeFoe .42s}
+@keyframes hitshake{0%,100%{transform:translateY(0)}25%{transform:translateY(-9px)}55%{transform:translateY(3px)}}
+@keyframes hitshakeFoe{0%,100%{transform:scaleX(-1) translateY(0)}25%{transform:scaleX(-1) translateY(-9px)}55%{transform:scaleX(-1) translateY(3px)}}
 .arena img.fighter.lunge-r{animation:lungeR .5s}
 .arena img.fighter.lunge-l{animation:lungeL .5s}
 @keyframes lungeR{40%{transform:translateX(46px) scale(1.06)}}
@@ -307,15 +317,15 @@ button.tb-pill{cursor:pointer}
 .title-dragons img.td-baby{animation-duration:6s;animation-delay:-1.1s}
 .title-dragons img.td-fire{animation-delay:-2.3s}
 .title-dragons img.td-aurora{animation-delay:-4.6s}
-@keyframes titleFloat{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-3px) rotate(.25deg)}}
+@keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.title-dragons img,.dragon-sway,.dragon-body,.dragon-body img.part,.dragon-shadow,.friend-visitor,.fighter-wrap img.fighter{animation:none}}
 .dragon-wrap{--flap:3.5;--flapDur:4.6s;--wag:3;--wagDur:3.8s;--breathDur:5s;--droop:0;--tilt:0deg}
-.dragon-shadow{position:absolute;left:50%;bottom:-4%;width:64%;height:7%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(20,10,50,.42),transparent 68%);border-radius:50%;z-index:0;animation:shadowPulse var(--breathDur) ease-in-out infinite;pointer-events:none}
+.dragon-shadow{position:absolute;left:50%;bottom:-4%;width:64%;height:7%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(20,10,50,.42),transparent 68%);border-radius:50%;z-index:0;animation:shadowPulse var(--breathDur) ease-in-out infinite;pointer-events:none;will-change:transform}
 @keyframes shadowPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.85}50%{transform:translateX(-50%) scale(.96);opacity:.75}}
 .dragon-move{position:relative;z-index:2;will-change:transform}
-.dragon-sway{animation:sway 8s ease-in-out infinite;transform-origin:50% 88%}
+.dragon-sway{animation:sway 8s ease-in-out infinite;transform-origin:50% 88%;will-change:transform;backface-visibility:hidden}
 @keyframes sway{0%,100%{transform:rotate(calc(var(--tilt) - .35deg))}50%{transform:rotate(calc(var(--tilt) + .35deg))}}
-.dragon-body{position:relative;container-type:inline-size;filter:drop-shadow(0 0 3px rgba(38,26,84,.7)) drop-shadow(0 3px 4px rgba(38,26,84,.5)) drop-shadow(0 16px 16px rgba(25,14,60,.45));animation:breathe var(--breathDur) ease-in-out infinite;transform-origin:50% 92%}
+.dragon-body{position:relative;container-type:inline-size;filter:drop-shadow(0 0 3px rgba(38,26,84,.7)) drop-shadow(0 3px 4px rgba(38,26,84,.5)) drop-shadow(0 16px 16px rgba(25,14,60,.45));animation:breathe var(--breathDur) ease-in-out infinite;transform-origin:50% 92%;will-change:transform;backface-visibility:hidden}
 @keyframes breathe{0%,100%{transform:scale(1,1) translateY(0)}50%{transform:scale(1.006,1.012) translateY(-.5%)}}
 .dragon-body img.main{width:100%;display:block;animation:none;position:relative;z-index:3}
 .dragon-body img.part{position:absolute;z-index:1;pointer-events:none;will-change:transform}
@@ -353,59 +363,59 @@ button.tb-pill{cursor:pointer}
 .dragon-wrap.expr-dirty{--droop:11;--wag:3.5}
 /* action animations */
 .dragon-wrap.act-hop .dragon-move{animation:actHop .62s cubic-bezier(.34,1.4,.64,1)}
-@keyframes actHop{0%{transform:translateY(0) scale(1,1)}28%{transform:translateY(4%) scale(1.06,.9)}58%{transform:translateY(-17%) scale(.97,1.05)}82%{transform:translateY(1.5%) scale(1.04,.94)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes actHop{0%{transform:translateY(0) scale(1,1)}28%{transform:translateY(2.5%) scale(1.03,.96)}58%{transform:translateY(-8%) scale(.98,1.02)}82%{transform:translateY(1%) scale(1.02,.97)}100%{transform:translateY(0) scale(1,1)}}
 .dragon-wrap.act-happy .dragon-move{animation:actHappy 1.25s ease}
-@keyframes actHappy{0%{transform:translateY(0) rotate(0)}22%{transform:translateY(-15%) rotate(-7deg)}45%{transform:translateY(0) scale(1.05,.92)}65%{transform:translateY(-12%) rotate(7deg)}85%{transform:translateY(0) scale(1.04,.94)}100%{transform:translateY(0) rotate(0)}}
+@keyframes actHappy{0%{transform:translateY(0) rotate(0)}22%{transform:translateY(-8%) rotate(-4.5deg)}45%{transform:translateY(0) scale(1.02,.97)}65%{transform:translateY(-6%) rotate(4.5deg)}85%{transform:translateY(0) scale(1.02,.97)}100%{transform:translateY(0) rotate(0)}}
 .dragon-wrap.act-spin .dragon-move{animation:actSpin 1.05s cubic-bezier(.3,.7,.4,1)}
-@keyframes actSpin{0%{transform:translateY(0) rotate(0) scale(1,1)}30%{transform:translateY(-16%) rotate(140deg) scale(.94,1.04)}62%{transform:translateY(-9%) rotate(280deg)}84%{transform:translateY(1%) rotate(352deg) scale(1.05,.93)}100%{transform:translateY(0) rotate(360deg) scale(1,1)}}
+@keyframes actSpin{0%{transform:translateY(0) rotate(0) scale(1,1)}30%{transform:translateY(-6%) rotate(140deg) scale(.97,1.02)}62%{transform:translateY(-4%) rotate(280deg)}84%{transform:translateY(0) rotate(352deg) scale(1.02,.98)}100%{transform:translateY(0) rotate(360deg) scale(1,1)}}
 .dragon-wrap.act-fly{--flap:19;--flapDur:.52s;--wag:9;--wagDur:.9s;--droop:-4}
 .dragon-wrap.act-fly .dragon-move{animation:actFly 3.4s ease-in-out}
-@keyframes actFly{0%{transform:translate(0,0) rotate(0) scale(1)}16%{transform:translate(-24%,-34%) rotate(-11deg) scale(1.03)}38%{transform:translate(-6%,-52%) rotate(3deg) scale(1.06)}58%{transform:translate(25%,-44%) rotate(11deg) scale(1.05)}80%{transform:translate(13%,-18%) rotate(5deg) scale(1.02)}100%{transform:translate(0,0) rotate(0) scale(1)}}
+@keyframes actFly{0%{transform:translate(0,0) rotate(0) scale(1)}16%{transform:translate(-10%,-16%) rotate(-6deg) scale(1.02)}38%{transform:translate(-3%,-26%) rotate(2deg) scale(1.03)}58%{transform:translate(11%,-22%) rotate(6deg) scale(1.03)}80%{transform:translate(6%,-9%) rotate(3deg) scale(1.01)}100%{transform:translate(0,0) rotate(0) scale(1)}}
 .dragon-wrap.act-fly .dragon-shadow{animation:shadowFly 3.4s ease-in-out}
 @keyframes shadowFly{0%,100%{transform:translateX(-50%) scale(1);opacity:.85}45%{transform:translateX(-88%) scale(.52);opacity:.4}}
 .dragon-wrap.act-dance{--flap:14;--flapDur:.62s;--wag:16;--wagDur:.6s}
 .dragon-wrap.act-dance .dragon-move{animation:actDance .58s ease-in-out infinite}
-@keyframes actDance{0%,100%{transform:translate(-4%,0) rotate(-6deg) scale(1,1)}25%{transform:translate(0,-7%) rotate(0) scale(.97,1.05)}50%{transform:translate(4%,0) rotate(6deg)}75%{transform:translate(0,-7%) rotate(0) scale(.97,1.05)}}
+@keyframes actDance{0%,100%{transform:translate(-2.2%,0) rotate(-3.5deg) scale(1,1)}25%{transform:translate(0,-4%) rotate(0) scale(.98,1.03)}50%{transform:translate(2.2%,0) rotate(3.5deg)}75%{transform:translate(0,-4%) rotate(0) scale(.98,1.03)}}
 .dragon-wrap.act-eat{--wag:14;--wagDur:.7s}
 .dragon-wrap.act-eat .dragon-body{animation:actChomp .34s ease-in-out infinite}
-@keyframes actChomp{0%,100%{transform:scale(1,1) translateY(0) rotate(0)}45%{transform:scale(1.035,.93) translateY(2.6%) rotate(1.6deg)}}
+@keyframes actChomp{0%,100%{transform:scale(1,1) translateY(0) rotate(0)}45%{transform:scale(1.02,.96) translateY(1.6%) rotate(1deg)}}
 .dragon-wrap.act-wash .dragon-body{animation:actWiggle .42s ease-in-out infinite}
 .dragon-wrap.act-wash{--wag:12;--wagDur:.6s;--flap:11;--flapDur:.8s}
-@keyframes actWiggle{0%,100%{transform:rotate(-3.4deg) scale(1.01,.99)}50%{transform:rotate(3.4deg) scale(.99,1.02)}}
+@keyframes actWiggle{0%,100%{transform:rotate(-2.2deg) scale(1.005,.995)}50%{transform:rotate(2.2deg) scale(.995,1.01)}}
 .dragon-wrap.act-angry .dragon-move{animation:actShake .34s linear infinite}
-@keyframes actShake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1.6%,.6%) rotate(-1.6deg)}55%{transform:translate(1.6%,0) rotate(1.6deg)}80%{transform:translate(-1%,-.6%) rotate(-1deg)}}
+@keyframes actShake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-.7%,.3%) rotate(-.9deg)}55%{transform:translate(.7%,0) rotate(.9deg)}80%{transform:translate(-.4%,-.3%) rotate(-.5deg)}}
 .dragon-wrap.act-surprised .dragon-move{animation:actStartle .8s cubic-bezier(.34,1.5,.64,1)}
-@keyframes actStartle{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-19%) scale(.93,1.09) rotate(-4deg)}58%{transform:translateY(1%) scale(1.07,.9)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes actStartle{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-9%) scale(.97,1.04) rotate(-2.5deg)}58%{transform:translateY(1%) scale(1.03,.96)}100%{transform:translateY(0) scale(1,1)}}
 .dragon-wrap.act-yawn .dragon-body{animation:actYawn 1.7s ease-in-out}
-@keyframes actYawn{0%,100%{transform:scale(1,1) rotate(0)}32%{transform:scale(.985,1.055) translateY(-2%) rotate(-2.6deg)}62%{transform:scale(1.01,1.02) rotate(1.4deg)}}
+@keyframes actYawn{0%,100%{transform:scale(1,1) rotate(0)}32%{transform:scale(.99,1.03) translateY(-1.4%) rotate(-1.8deg)}62%{transform:scale(1.006,1.012) rotate(1deg)}}
 .dragon-wrap.act-stretch{--droop:-21;--flap:5;--flapDur:1.6s;--wag:4}
 .dragon-wrap.act-stretch .dragon-body{animation:actStretch 1.9s ease-in-out}
-@keyframes actStretch{0%,100%{transform:scale(1,1)}36%{transform:scale(.97,1.085) translateY(-2.4%)}66%{transform:scale(1.02,.985)}}
+@keyframes actStretch{0%,100%{transform:scale(1,1)}36%{transform:scale(.985,1.05) translateY(-1.6%)}66%{transform:scale(1.012,.99)}}
 .dragon-wrap.act-nod .dragon-body{animation:actNod .52s ease-in-out 3}
-@keyframes actNod{0%,100%{transform:rotate(0) translateY(0)}45%{transform:rotate(3.2deg) translateY(2.2%) scale(1.01,.97)}}
+@keyframes actNod{0%,100%{transform:rotate(0) translateY(0)}45%{transform:rotate(2.2deg) translateY(1.5%) scale(1.006,.98)}}
 .dragon-wrap.act-look .dragon-sway{animation:actLook 2.6s ease-in-out}
-@keyframes actLook{0%,100%{transform:rotate(0)}22%{transform:rotate(-5.5deg) translateX(-2.5%)}55%{transform:rotate(5.5deg) translateX(2.5%)}80%{transform:rotate(-2deg)}}
+@keyframes actLook{0%,100%{transform:rotate(0)}22%{transform:rotate(-3.2deg) translateX(-1.4%)}55%{transform:rotate(3.2deg) translateX(1.4%)}80%{transform:rotate(-1.2deg)}}
 .dragon-wrap.act-sneeze .dragon-body{animation:actSneeze 1.15s ease-in-out}
-@keyframes actSneeze{0%,100%{transform:rotate(0) translateY(0)}34%{transform:rotate(-4.5deg) translateY(-2%) scale(.98,1.04)}52%{transform:rotate(5.5deg) translateY(3.4%) scale(1.05,.92)}72%{transform:rotate(-1.5deg)}}
+@keyframes actSneeze{0%,100%{transform:rotate(0) translateY(0)}34%{transform:rotate(-3.4deg) translateY(-1.4%) scale(.99,1.02)}52%{transform:rotate(4deg) translateY(2.2%) scale(1.03,.95)}72%{transform:rotate(-1.2deg)}}
 .dragon-wrap.act-stomp .dragon-move{animation:actStomp .5s ease-in-out 4}
-@keyframes actStomp{0%,100%{transform:translateY(0) rotate(0)}32%{transform:translateY(-6%) rotate(-3deg)}55%{transform:translateY(1.6%) scale(1.05,.93) rotate(2deg)}}
+@keyframes actStomp{0%,100%{transform:translateY(0) rotate(0)}32%{transform:translateY(-3.2%) rotate(-2deg)}55%{transform:translateY(.8%) scale(1.03,.96) rotate(1.2deg)}}
 .dragon-wrap.act-ball .dragon-move{animation:actBall 2.5s ease-in-out}
-@keyframes actBall{0%,100%{transform:translate(0,0) rotate(0)}18%{transform:translate(-27%,-6%) rotate(-8deg)}38%{transform:translate(-12%,0) scale(1.04,.94)}58%{transform:translate(24%,-8%) rotate(8deg)}80%{transform:translate(9%,0) scale(1.04,.94)}}
+@keyframes actBall{0%,100%{transform:translate(0,0) rotate(0)}18%{transform:translate(-16%,-4%) rotate(-5deg)}38%{transform:translate(-7%,0) scale(1.02,.97)}58%{transform:translate(14%,-5%) rotate(5deg)}80%{transform:translate(5%,0) scale(1.02,.97)}}
 .dragon-wrap.act-hide .dragon-move{animation:actHide 2.7s ease-in-out}
-@keyframes actHide{0%,100%{transform:translateY(0)}16%,38%{transform:translateY(30%) scale(1.02,.94)}52%{transform:translateY(13%) rotate(-3deg)}66%{transform:translateY(27%)}84%{transform:translateY(-9%) rotate(3deg) scale(.97,1.04)}}
+@keyframes actHide{0%,100%{transform:translateY(0)}16%,38%{transform:translateY(22%) scale(1.01,.97)}52%{transform:translateY(9%) rotate(-2deg)}66%{transform:translateY(20%)}84%{transform:translateY(-6%) rotate(2deg) scale(.98,1.02)}}
 .dragon-wrap.act-song .dragon-sway{animation:actSong 1.15s ease-in-out infinite}
-@keyframes actSong{0%,100%{transform:rotate(-4.6deg) translateY(0)}50%{transform:rotate(4.6deg) translateY(-2.6%)}}
+@keyframes actSong{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-1.6%)}}
 .dragon-wrap.act-song{--flap:10;--flapDur:1.15s;--wag:13;--wagDur:1.15s}
 .dragon-wrap.act-shakeoff .dragon-body{animation:actShakeOff .72s ease-in-out}
-@keyframes actShakeOff{0%,100%{transform:rotate(0)}18%{transform:rotate(-5deg)}38%{transform:rotate(5deg)}58%{transform:rotate(-4deg)}78%{transform:rotate(3deg)}}
+@keyframes actShakeOff{0%,100%{transform:rotate(0)}18%{transform:rotate(-3.2deg)}38%{transform:rotate(3.2deg)}58%{transform:rotate(-2.4deg)}78%{transform:rotate(1.8deg)}}
 .dragon-wrap.act-wingstretch{--droop:-24;--flap:4;--flapDur:1.9s}
 .dragon-wrap.act-wingstretch .dragon-body{animation:actStretch 2s ease-in-out}
-.dragon-wrap.act-shiver .dragon-move{animation:actShake .22s linear infinite}
+.dragon-wrap.act-shiver .dragon-move{animation:actShake .4s linear infinite}
 .dragon-wrap.act-celebrate{--flap:18;--flapDur:.55s;--wag:16;--wagDur:.6s}
 .dragon-wrap.act-celebrate .dragon-move{animation:actCelebrate 2.6s ease-in-out}
-@keyframes actCelebrate{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-16%,-30%) rotate(-14deg)}42%{transform:translate(0,-46%) rotate(160deg)}64%{transform:translate(17%,-28%) rotate(330deg)}84%{transform:translate(6%,-6%) rotate(358deg)}100%{transform:translate(0,0) rotate(360deg)}}
+@keyframes actCelebrate{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-8%,-15%) rotate(-8deg)}43%{transform:translate(0,-24%) rotate(160deg)}65%{transform:translate(9%,-14%) rotate(330deg)}85%{transform:translate(3%,-3%) rotate(358deg)}100%{transform:translate(0,0) rotate(360deg)}}
 .dragon-wrap.act-sleepy-nod .dragon-sway{animation:actSleepyNod 2.8s ease-in-out}
-@keyframes actSleepyNod{0%,100%{transform:rotate(1deg)}38%{transform:rotate(6.5deg) translateY(2.6%)}52%{transform:rotate(-1.5deg)}76%{transform:rotate(5.5deg) translateY(2%)}}
+@keyframes actSleepyNod{0%,100%{transform:rotate(1deg)}38%{transform:rotate(4.2deg) translateY(1.6%)}52%{transform:rotate(-1deg)}76%{transform:rotate(3.6deg) translateY(1.2%)}}
 .stage-prop{position:absolute;z-index:6;pointer-events:none;opacity:0}
 #prop-ball{font-size:46px;left:12%;bottom:9%}
 #prop-cloud{font-size:150px;left:50%;bottom:-2%;transform:translateX(-50%) scale(.4);z-index:5;filter:drop-shadow(0 10px 14px rgba(25,14,60,.35))}
@@ -420,21 +430,21 @@ button.tb-pill{cursor:pointer}
 .dragon-wrap.act-pet .dragon-move{animation:actPet 1.9s ease-in-out}
 @keyframes actPet{0%,100%{transform:rotate(0) translateY(0)}18%{transform:rotate(-3.4deg) translateY(1.6%) scale(1.01,.98)}42%{transform:rotate(2.6deg) translateY(0)}66%{transform:rotate(-3deg) translateY(1.6%) scale(1.01,.98)}86%{transform:rotate(1.6deg) translateY(-1%)}}
 .dragon-wrap.act-gulp .dragon-body{animation:actGulp .62s ease-in-out}
-@keyframes actGulp{0%,100%{transform:scale(1,1) translateY(0)}38%{transform:scale(.97,1.07) translateY(-3.4%) rotate(-1.6deg)}68%{transform:scale(1.03,.96) translateY(1.6%)}}
+@keyframes actGulp{0%,100%{transform:scale(1,1) translateY(0)}38%{transform:scale(.98,1.04) translateY(-2.2%) rotate(-1deg)}68%{transform:scale(1.02,.98) translateY(1%)}}
 .dragon-wrap.sleeping .dragon-move{transform:rotate(2.5deg) translateY(3%) scale(.98,.95)}
 .stage.sleeping-stage::before{content:"";position:absolute;inset:0;background:rgba(16,12,54,.38);z-index:2;pointer-events:none}
 .wind-streaks{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s;overflow:hidden}
 .wind-streaks.on{opacity:1}
 .wind-streaks i{position:absolute;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);animation:windRush .55s linear infinite}
 @keyframes windRush{from{transform:translateX(46vw)}to{transform:translateX(-56vw)}}
-.friend-visitor{animation:friendBob 4.6s ease-in-out infinite;transform-origin:50% 92%}
-@keyframes friendBob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-4px) rotate(.5deg)}}
+.friend-visitor{animation:friendBob 4.6s ease-in-out infinite;transform-origin:50% 92%;will-change:transform}
+@keyframes friendBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .mythic-aura{position:absolute;inset:-22% -16%;z-index:0;border-radius:50%;pointer-events:none;opacity:0;
  background:conic-gradient(from 0deg,rgba(255,120,170,.4),rgba(255,215,110,.42),rgba(120,230,200,.4),rgba(130,170,255,.42),rgba(200,140,255,.4),rgba(255,120,170,.4));
- filter:blur(16px);animation:mythicSpin 7s linear infinite}
+ filter:blur(16px);animation:mythicSpin 7s linear infinite;will-change:transform}
 .dragon-wrap.mythic .mythic-aura{opacity:.95}
 @keyframes mythicSpin{to{transform:rotate(360deg) scale(1.05)}}
-.crown-mark{position:absolute;left:50%;top:-9%;transform:translateX(-50%) rotate(-7deg);font-size:44px;z-index:9;display:none;filter:drop-shadow(0 5px 7px rgba(0,0,0,.4));animation:crownBob 2.6s ease-in-out infinite}
+.crown-mark{position:absolute;left:50%;top:-9%;transform:translateX(-50%) rotate(-7deg);font-size:44px;z-index:9;display:none;filter:drop-shadow(0 5px 7px rgba(0,0,0,.4));animation:crownBob 2.6s ease-in-out infinite;will-change:transform}
 .dragon-wrap.mythic .crown-mark{display:block}
 @keyframes crownBob{0%,100%{transform:translateX(-50%) rotate(-7deg) translateY(0)}50%{transform:translateX(-50%) rotate(-3deg) translateY(-6px)}}
 /* ================= world map ================= */
@@ -505,7 +515,7 @@ button.tb-pill{cursor:pointer}
 .arena{height:330px}
 .arena::before{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(18,10,44,.5));z-index:1;pointer-events:none}
 .arena.shake{animation:arenaShake .45s linear}
-@keyframes arenaShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}42%{transform:translate(6px,-3px)}64%{transform:translate(-5px,-2px)}84%{transform:translate(4px,2px)}}
+@keyframes arenaShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}42%{transform:translate(3.5px,-2px)}64%{transform:translate(-3px,-1px)}84%{transform:translate(2px,1px)}}
 .arena.ult-dark::after{content:"";position:absolute;inset:0;background:rgba(14,6,44,.62);z-index:3;pointer-events:none;animation:ultDark .5s ease}
 @keyframes ultDark{from{opacity:0}to{opacity:1}}
 .fighter-wrap{position:absolute;bottom:7%;width:43%;z-index:4;will-change:transform}
@@ -2633,8 +2643,8 @@ let seasonParticles=[],seasonRaf=null;
 function drawSeasonFx(){
  const canvas=$("#season-canvas"),stage=$("#stage");
  if(!canvas||!stage||!S)return;
- const w=stage.clientWidth,h=stage.clientHeight;
- if(canvas.width!==w){canvas.width=w;canvas.height=h}
+ let w=stage.clientWidth,h=stage.clientHeight;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  if(seasonParticles.length===0){
   for(let i=0;i<34;i++)seasonParticles.push({x:Math.random()*w,y:Math.random()*h,s:rnd(2,5),v:rnd(.25,.8),ph:rnd(0,6.28)});
  }
@@ -2644,6 +2654,8 @@ function drawSeasonFx(){
   ["rgba(255,170,90,.9)","rgba(220,110,60,.85)"],["rgba(255,255,255,.95)","rgba(210,230,255,.9)"]][season];
  function frame(t){
   if(!$("#scr-game").classList.contains("on")){seasonRaf=null;return}
+  const cw=stage.clientWidth,ch=stage.clientHeight;
+  if(cw&&ch&&(canvas.width!==cw||canvas.height!==ch)){canvas.width=cw;canvas.height=ch;w=cw;h=ch;}
   ctx.clearRect(0,0,w,h);
   seasonParticles.forEach((p,i)=>{
    p.y+=weather===2?p.v*3.2:p.v;
@@ -2902,19 +2914,19 @@ function dragonAct(name,dur,expr,emoteIcon){Anim.act(name,dur,expr,emoteIcon)}
 })();
 /* idle behaviour: the dragon lives on its own */
 const IDLE_ACTS=[
- {w:16,fn:()=>dragonAct("hop",650,Math.random()<.5?"happy":null)},
+ {w:9,fn:()=>dragonAct("hop",650,Math.random()<.5?"happy":null)},
  {w:14,fn:()=>dragonAct("look",2600)},
  {w:12,fn:()=>dragonAct("wingstretch",2100,"happy")},
  {w:11,fn:()=>{dragonAct("yawn",1800,"sleepy");if(Math.random()<.45)say(pick(["하암… 졸리다…","하품이 나와…"]),false);}},
  {w:10,fn:()=>dragonAct("stretch",2000,"happy")},
- {w:9,fn:()=>dragonAct("spin",1100,"happy","✨")},
- {w:8,fn:()=>{dragonAct("sneeze",1200,"surprised");setTimeout(()=>{const el=S.element||"cloud";fxBurst(ELEMENTS[el].icon,6);AudioSys.sfx(el==="fire"?"fire":el==="water"?"water":el==="bolt"?"thunder":"pop");},560);}},
- {w:8,fn:()=>{dragonAct("fly",3450,"happy");windStreaks(3200);if(Math.random()<.4)say(pick(["하늘을 나는 건 최고야!","구름 위까지 날아올랐어!","바람이 시원해!"]),false);}},
+ {w:5,fn:()=>dragonAct("spin",1300,"happy","✨")},
+ {w:6,fn:()=>{dragonAct("sneeze",1200,"surprised");setTimeout(()=>{const el=S.element||"cloud";fxBurst(ELEMENTS[el].icon,6);AudioSys.sfx(el==="fire"?"fire":el==="water"?"water":el==="bolt"?"thunder":"pop");},560);}},
+ {w:5,fn:()=>{dragonAct("fly",3450,"happy");windStreaks(3200);if(Math.random()<.4)say(pick(["하늘을 나는 건 최고야!","구름 위까지 날아올랐어!","바람이 시원해!"]),false);}},
  {w:6,fn:()=>dragonAct("happy",1300,"love","💖")},
  {w:5,fn:()=>{dragonAct("nod",1650);say(pick(["오늘도 같이 놀아줘서 고마워.","네 옆이 제일 포근해.","꼬리가 저절로 흔들려!"]),false);}}
 ];
 function idleTick(){
- setTimeout(idleTick,rnd(3400,7600));
+ setTimeout(idleTick,rnd(5200,9200));
  if(!S||document.hidden)return;
  if(!$("#scr-game").classList.contains("on"))return;
  if($("#sheet-wrap").classList.contains("on")||$("#modal-wrap").classList.contains("on")||$("#map-wrap").classList.contains("on"))return;
